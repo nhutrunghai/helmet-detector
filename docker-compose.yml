@@ -1,0 +1,14 @@
+services:
+  helmet-detector:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: nhutrunghai/helmet-detector:latest
+    ports:
+      - "8501:8501"
+    volumes:
+      - ./alerts:/app/alerts
+      - ./database:/app/database
+      - ./outputs:/app/outputs
+      - ./screenshots:/app/screenshots
+    restart: unless-stopped
